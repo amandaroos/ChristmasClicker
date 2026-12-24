@@ -54,6 +54,79 @@
       color: #64748b;
     }
 
+    /* Compact Resource Dashboard */
+    .dashboard {
+      margin-bottom: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    .dashboard-header {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 1fr 1.1fr;
+      padding: 6px 12px;
+      background: #e2e8f0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .dashboard-header > div:not(:first-child) {
+      text-align: right;
+    }
+
+    .dash-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 1fr 1.1fr;
+      align-items: baseline;
+      padding: 7px 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.82rem;
+    }
+
+    .dash-row.hidden {
+      display: none;
+    }
+
+    .dash-name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .dash-balance {
+      text-align: right;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .dash-rate {
+      text-align: right;
+      font-weight: 600;
+      color: #15803d;
+    }
+
+    .dash-rate.warn {
+      color: #b45309;
+    }
+
+    .dash-meta {
+      text-align: right;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .dash-note {
+      grid-column: 1 / -1;
+      font-size: 0.72rem;
+      color: #b45309;
+      margin-top: 2px;
+      text-align: right;
+    }
+
     /* Completion banner */
     .completion-banner {
       display: none;
@@ -129,6 +202,12 @@
       font-size: 0.78rem;
       color: #64748b;
       margin-left: 6px;
+    }
+
+    .resource-totals {
+      font-size: 0.72rem;
+      color: #64748b;
+      margin-top: 2px;
     }
 
     /* Action & Upgrade buttons */
@@ -214,6 +293,41 @@
       font-size: 0.74rem;
       color: #64748b;
       margin-top: 2px;
+    }
+
+    .upgrade-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .upgrade-row .upgrade-btn {
+      flex: 1;
+    }
+
+    .toggle-btn {
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toggle-btn:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    .status-note {
+      font-weight: 500;
+      font-size: 0.78rem;
+      color: #b45309;
+      margin-left: 4px;
     }
 
     /* Milestone & Workshop Checklist buttons */
@@ -317,6 +431,48 @@
       <span class="subtitle" id="elapsed-readout">00:00</span>
     </header>
 
+    <!-- Resource Dashboard -->
+    <section class="dashboard" aria-label="Resource Dashboard">
+      <div class="dashboard-header">
+        <div>Currency</div>
+        <div>Balance</div>
+        <div>Net / sec</div>
+        <div>Total / Clicks</div>
+      </div>
+      <div class="dash-row" id="dash-row-sf">
+        <div class="dash-name">Snowflakes</div>
+        <div class="dash-balance" id="dash-bal-sf">0</div>
+        <div class="dash-rate" id="dash-rate-sf">+0/s</div>
+        <div class="dash-meta" id="dash-meta-sf">0 / 0</div>
+        <div class="dash-note" id="dash-note-sf" style="display: none;"></div>
+      </div>
+      <div class="dash-row hidden" id="dash-row-ice">
+        <div class="dash-name">Ice Blocks</div>
+        <div class="dash-balance" id="dash-bal-ice">0</div>
+        <div class="dash-rate" id="dash-rate-ice">+0/s</div>
+        <div class="dash-meta" id="dash-meta-ice">0 / 0</div>
+        <div class="dash-note" id="dash-note-ice" style="display: none;"></div>
+      </div>
+      <div class="dash-row hidden" id="dash-row-wood">
+        <div class="dash-name">Firewood</div>
+        <div class="dash-balance" id="dash-bal-wood">0</div>
+        <div class="dash-rate" id="dash-rate-wood">+0/s</div>
+        <div class="dash-meta" id="dash-meta-wood">0 / 0</div>
+      </div>
+      <div class="dash-row hidden" id="dash-row-gb">
+        <div class="dash-name">Gingerbread</div>
+        <div class="dash-balance" id="dash-bal-gb">0</div>
+        <div class="dash-rate" id="dash-rate-gb">+0/s</div>
+        <div class="dash-meta" id="dash-meta-gb">0 / 0</div>
+      </div>
+      <div class="dash-row hidden" id="dash-row-spark">
+        <div class="dash-name">Spark</div>
+        <div class="dash-balance" id="dash-bal-spark">0</div>
+        <div class="dash-rate" id="dash-rate-spark">+0/s</div>
+        <div class="dash-meta" id="dash-meta-spark">0 / 0</div>
+      </div>
+    </section>
+
     <!-- Quiet Completion Banner -->
     <section class="completion-banner" id="completion-banner">
       <p class="completion-title">Santa's Workshop is Open!</p>
@@ -334,6 +490,7 @@
         <div class="resource-readout">
           <span class="resource-count" id="res-sf">0</span>
           <span class="resource-rate" id="rate-sf">+0/s</span>
+          <div class="resource-totals">Total: <span id="total-sf">0</span> | Clicks: <span id="manual-sf">0</span></div>
         </div>
       </div>
       <button class="action-btn" id="btn-gather-sf">Gather Snowflake (+<span id="click-sf">1</span>)</button>
@@ -351,6 +508,7 @@
         <div class="resource-readout">
           <span class="resource-count" id="res-ice">0</span>
           <span class="resource-rate" id="rate-ice">+0/s</span>
+          <div class="resource-totals">Total: <span id="total-ice">0</span> | Clicks: <span id="manual-ice">0</span></div>
         </div>
       </div>
       <button class="action-btn" id="btn-pack-ice">Pack Ice Block (10 SF &rarr; +<span id="click-ice">1</span> Ice)</button>
@@ -368,6 +526,7 @@
         <div class="resource-readout">
           <span class="resource-count" id="res-wood">0</span>
           <span class="resource-rate" id="rate-wood">+0/s</span>
+          <div class="resource-totals">Total: <span id="total-wood">0</span> | Clicks: <span id="manual-wood">0</span></div>
         </div>
       </div>
       <button class="action-btn" id="btn-chop-wood">Chop Firewood (+<span id="click-wood">1</span>)</button>
@@ -385,6 +544,7 @@
         <div class="resource-readout">
           <span class="resource-count" id="res-gb">0</span>
           <span class="resource-rate" id="rate-gb">+0/s</span>
+          <div class="resource-totals">Total: <span id="total-gb">0</span> | Clicks: <span id="manual-gb">0</span></div>
         </div>
       </div>
       <button class="action-btn" id="btn-bake-gb">Bake Gingerbread (+<span id="click-gb">1</span>)</button>
@@ -402,6 +562,7 @@
         <div class="resource-readout">
           <span class="resource-count" id="res-spark">0</span>
           <span class="resource-rate" id="rate-spark">+0/s</span>
+          <div class="resource-totals">Total: <span id="total-spark">0</span> | Clicks: <span id="manual-spark">0</span></div>
         </div>
       </div>
       <button class="action-btn" id="btn-gather-spark">Gather Spark (+<span id="click-spark">1</span>)</button>
@@ -553,7 +714,10 @@
     function defaultState() {
       return {
         res: { sf: 0, ice: 0, wood: 0, gb: 0, spark: 0 },
+        total: { sf: 0, ice: 0, wood: 0, gb: 0, spark: 0 },
+        manual: { sf: 0, ice: 0, wood: 0, gb: 0, spark: 0 },
         owned: {},
+        autoPressPaused: false,
         unlockedPhase: 1, // 1..5
         workshopStage: 0, // 0..5 (5 = complete)
         bannerDismissed: false,
@@ -573,7 +737,10 @@
         if (parsed && parsed.res) {
           state = Object.assign(defaultState(), parsed);
           state.res = Object.assign(defaultState().res, parsed.res);
+          state.total = Object.assign(defaultState().total, parsed.total || {});
+          state.manual = Object.assign(defaultState().manual, parsed.manual || {});
           state.owned = Object.assign({}, parsed.owned || {});
+          state.autoPressPaused = Boolean(parsed.autoPressPaused);
         }
       } catch (_) {}
     }
@@ -591,15 +758,23 @@
       return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
-    function formatNum(n) {
-      if (n >= 1000) return Math.floor(n).toLocaleString();
-      return Math.floor(n).toString();
+    function formatNum(num) {
+      return Math.floor(num).toLocaleString();
     }
 
     function formatCost(costObj) {
       return Object.entries(costObj)
-        .map(([k, v]) => `${v.toLocaleString()} ${RES_LABELS[k]}`)
+        .map(([k, v]) => `${Math.ceil(v).toLocaleString()} ${RES_LABELS[k] || k}`)
         .join(', ');
+    }
+
+    function getUpgradeCost(u) {
+      const count = state.owned[u.id] || 0;
+      const cost = {};
+      Object.entries(u.baseCost).forEach(([k, v]) => {
+        cost[k] = Math.floor(v * Math.pow(u.scale, count));
+      });
+      return cost;
     }
 
     function canAfford(costObj) {
@@ -612,15 +787,6 @@
       });
     }
 
-    function getUpgradeCost(u) {
-      const count = state.owned[u.id] || 0;
-      const cost = {};
-      Object.entries(u.baseCost).forEach(([k, v]) => {
-        cost[k] = Math.floor(v * Math.pow(u.scale, count));
-      });
-      return cost;
-    }
-
     function getGlobalMult() {
       return (state.owned.cocoa ? 2 : 1) * GAME_SPEED;
     }
@@ -630,14 +796,50 @@
     }
 
     function getClickYield(resKey) {
-      const baseMap = {
-        sf: 1 + (state.owned.mittens || 0),
-        ice: 1 + (state.owned.chisel || 0),
-        wood: 1 + (state.owned.wedge || 0),
-        gb: 1 + (state.owned.rollingpin || 0),
-        spark: 1 + (state.owned.lanterns || 0)
+      const g = getGlobalMult();
+      switch (resKey) {
+        case 'sf':
+          return (1 + (state.owned.mittens || 0)) * g;
+        case 'ice':
+          return (1 + (state.owned.chisel || 0)) * g;
+        case 'wood':
+          return (1 + (state.owned.wedge || 0)) * g;
+        case 'gb':
+          return (1 + (state.owned.rollingpin || 0)) * g;
+        case 'spark':
+          return (1 + (state.owned.lanterns || 0)) * g;
+        default:
+          return 1;
+      }
+    }
+
+    function getAutoPressInfo() {
+      const autoPressCount = state.owned.autopress || 0;
+      const snowPerSec = getPassiveRate('sf');
+      const icePerSecFromAuto = autoPressCount * 1 * GAME_SPEED;
+      const snowNeededPerSec = icePerSecFromAuto * 10;
+      const canRun =
+        autoPressCount > 0 &&
+        !state.autoPressPaused &&
+        snowPerSec > snowNeededPerSec;
+
+      let status = '';
+      if (autoPressCount > 0) {
+        if (state.autoPressPaused) {
+          status = '(paused)';
+        } else if (snowPerSec <= snowNeededPerSec) {
+          status = `(paused: low snow \u2014 need >${snowNeededPerSec.toLocaleString()} SF/s)`;
+        }
+      }
+
+      return {
+        autoPressCount,
+        snowPerSec,
+        icePerSecFromAuto,
+        snowNeededPerSec,
+        canRun,
+        status
       };
-      return baseMap[resKey] * getGlobalMult();
     }
 
     function getPassiveRate(resKey) {
@@ -646,8 +848,10 @@
       switch (resKey) {
         case 'sf':
           return (state.owned.shovel || 0) * h * g;
-        case 'ice':
-          return (state.owned.autopress || 0) * h * g;
+        case 'ice': {
+          const info = getAutoPressInfo();
+          return info.canRun ? info.icePerSecFromAuto * h * (state.owned.cocoa ? 2 : 1) : 0;
+        }
         case 'wood':
           return (state.owned.woodpile || 0) * g;
         case 'gb':
@@ -670,7 +874,7 @@
           btn.id = `upg-${u.id}`;
           btn.innerHTML = `
             <div>
-              <div class="upgrade-name">${u.name}</div>
+              <div class="upgrade-name">${u.name}${u.id === 'autopress' ? '<span class="status-note" id="autopress-status"></span>' : ''}</div>
               <div class="upgrade-desc">${u.desc}</div>
             </div>
             <div class="upgrade-meta">
@@ -688,7 +892,26 @@
             save();
             updateUI();
           });
-          container.appendChild(btn);
+
+          if (u.id === 'autopress') {
+            const row = document.createElement('div');
+            row.className = 'upgrade-row';
+            const toggleBtn = document.createElement('button');
+            toggleBtn.className = 'toggle-btn';
+            toggleBtn.id = 'autopress-toggle-btn';
+            toggleBtn.textContent = 'Pause';
+            toggleBtn.style.display = 'none';
+            toggleBtn.addEventListener('click', () => {
+              state.autoPressPaused = !state.autoPressPaused;
+              save();
+              updateUI();
+            });
+            row.appendChild(btn);
+            row.appendChild(toggleBtn);
+            container.appendChild(row);
+          } else {
+            container.appendChild(btn);
+          }
         });
       });
     }
@@ -775,7 +998,62 @@
         document.getElementById(`res-${k}`).textContent = formatNum(state.res[k]);
         document.getElementById(`rate-${k}`).textContent = `+${getPassiveRate(k).toLocaleString()}/s`;
         document.getElementById(`click-${k}`).textContent = getClickYield(k).toLocaleString();
+        document.getElementById(`total-${k}`).textContent = formatNum(state.total[k]);
+        document.getElementById(`manual-${k}`).textContent = formatNum(state.manual[k]);
       });
+
+      // Dashboard visibility & values
+      const autoInfo = getAutoPressInfo();
+      const sfGross = getPassiveRate('sf');
+      const sfDrain = autoInfo.canRun ? autoInfo.snowNeededPerSec : 0;
+      const sfNet = sfGross - sfDrain;
+
+      const phaseMap = { sf: 1, ice: 2, wood: 3, gb: 4, spark: 5 };
+      ['sf', 'ice', 'wood', 'gb', 'spark'].forEach(k => {
+        document.getElementById(`dash-row-${k}`).classList.toggle('hidden', state.unlockedPhase < phaseMap[k]);
+        document.getElementById(`dash-bal-${k}`).textContent = formatNum(state.res[k]);
+        document.getElementById(`dash-meta-${k}`).textContent = `${formatNum(state.total[k])} / ${formatNum(state.manual[k])}`;
+
+        const rateEl = document.getElementById(`dash-rate-${k}`);
+        if (k === 'sf') {
+          rateEl.textContent = `${sfNet >= 0 ? '+' : ''}${sfNet.toLocaleString()}/s`;
+          rateEl.classList.toggle('warn', sfDrain > 0);
+        } else {
+          const r = getPassiveRate(k);
+          rateEl.textContent = `+${r.toLocaleString()}/s`;
+          rateEl.classList.toggle('warn', k === 'ice' && autoInfo.autoPressCount > 0 && !autoInfo.canRun);
+        }
+      });
+
+      const dashNoteSf = document.getElementById('dash-note-sf');
+      if (autoInfo.canRun) {
+        dashNoteSf.style.display = 'block';
+        dashNoteSf.textContent = `+${sfGross.toLocaleString()}/s gross \u2212 ${sfDrain.toLocaleString()}/s Auto-Press`;
+      } else {
+        dashNoteSf.style.display = 'none';
+      }
+
+      const dashNoteIce = document.getElementById('dash-note-ice');
+      if (autoInfo.autoPressCount > 0 && state.autoPressPaused) {
+        dashNoteIce.style.display = 'block';
+        dashNoteIce.textContent = 'Auto-Press paused manually';
+      } else if (autoInfo.autoPressCount > 0 && !autoInfo.canRun) {
+        dashNoteIce.style.display = 'block';
+        dashNoteIce.textContent = `Low snow \u2014 need >${autoInfo.snowNeededPerSec.toLocaleString()} SF/s`;
+      } else {
+        dashNoteIce.style.display = 'none';
+      }
+
+      // Auto-Press status note, consumption readout & Pause/Resume toggle
+      if (autoInfo.autoPressCount > 0) {
+        if (autoInfo.canRun) {
+          document.getElementById('rate-ice').textContent =
+            `+${getPassiveRate('ice').toLocaleString()}/s (-${autoInfo.snowNeededPerSec.toLocaleString()} SF/s)`;
+        } else if (!state.autoPressPaused) {
+          document.getElementById('rate-ice').textContent =
+            `+0/s (need >${autoInfo.snowNeededPerSec.toLocaleString()} SF/s)`;
+        }
+      }
 
       // Pack Ice button requires 10 SF
       document.getElementById('btn-pack-ice').disabled = state.res.sf < 10;
@@ -791,6 +1069,17 @@
         btn.querySelector('.upgrade-cost').textContent = isMax ? 'Purchased' : formatCost(cost);
         btn.querySelector('.upgrade-owned').textContent = u.max ? '' : `Owned: ${count}`;
       });
+
+      const statusEl = document.getElementById('autopress-status');
+      if (statusEl) {
+        statusEl.textContent = autoInfo.status ? ` ${autoInfo.status}` : '';
+      }
+      const toggleBtn = document.getElementById('autopress-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.style.display = autoInfo.autoPressCount > 0 ? 'inline-flex' : 'none';
+        toggleBtn.style.alignItems = 'center';
+        toggleBtn.textContent = state.autoPressPaused ? 'Resume' : 'Pause';
+      }
 
       // Current workshop stage button affordability
       const stageBtn = document.getElementById('btn-workshop-stage');
@@ -809,33 +1098,48 @@
 
     // Wire action buttons
     document.getElementById('btn-gather-sf').addEventListener('click', () => {
-      state.res.sf += getClickYield('sf');
+      const amt = getClickYield('sf');
+      state.res.sf += amt;
+      state.total.sf += amt;
+      state.manual.sf += amt;
       save();
       updateUI();
     });
 
     document.getElementById('btn-pack-ice').addEventListener('click', () => {
       if (state.res.sf < 10) return;
+      const amt = getClickYield('ice');
       state.res.sf -= 10;
-      state.res.ice += getClickYield('ice');
+      state.res.ice += amt;
+      state.total.ice += amt;
+      state.manual.ice += amt;
       save();
       updateUI();
     });
 
     document.getElementById('btn-chop-wood').addEventListener('click', () => {
-      state.res.wood += getClickYield('wood');
+      const amt = getClickYield('wood');
+      state.res.wood += amt;
+      state.total.wood += amt;
+      state.manual.wood += amt;
       save();
       updateUI();
     });
 
     document.getElementById('btn-bake-gb').addEventListener('click', () => {
-      state.res.gb += getClickYield('gb');
+      const amt = getClickYield('gb');
+      state.res.gb += amt;
+      state.total.gb += amt;
+      state.manual.gb += amt;
       save();
       updateUI();
     });
 
     document.getElementById('btn-gather-spark').addEventListener('click', () => {
-      state.res.spark += getClickYield('spark');
+      const amt = getClickYield('spark');
+      state.res.spark += amt;
+      state.total.spark += amt;
+      state.manual.spark += amt;
       save();
       updateUI();
     });
@@ -922,24 +1226,34 @@
       }
 
       // Passive Snowflakes
-      state.res.sf += getPassiveRate('sf') * dt;
+      const sfGain = getPassiveRate('sf') * dt;
+      state.res.sf += sfGain;
+      state.total.sf += sfGain;
 
-      // Auto-Press converts 10 SF -> 1 Ice when SF is available
-      const iceRate = getPassiveRate('ice');
-      if (iceRate > 0) {
-        const desiredIce = iceRate * dt;
-        const maxAffordableIce = state.res.sf / 10;
-        const actualIce = Math.min(desiredIce, maxAffordableIce);
-        if (actualIce > 0) {
-          state.res.sf -= actualIce * 10;
-          state.res.ice += actualIce;
+      // Auto-Press: net-flow gated + manual Pause/Resume toggle
+      const autoInfo = getAutoPressInfo();
+      if (autoInfo.canRun) {
+        const snowCost = autoInfo.snowNeededPerSec * dt;
+        if (state.res.sf >= snowCost) {
+          state.res.sf -= snowCost;
+          const iceGain = getPassiveRate('ice') * dt;
+          state.res.ice += iceGain;
+          state.total.ice += iceGain;
         }
       }
 
       // Passive Wood, Gingerbread, Spark
-      state.res.wood += getPassiveRate('wood') * dt;
-      state.res.gb += getPassiveRate('gb') * dt;
-      state.res.spark += getPassiveRate('spark') * dt;
+      const woodGain = getPassiveRate('wood') * dt;
+      state.res.wood += woodGain;
+      state.total.wood += woodGain;
+
+      const gbGain = getPassiveRate('gb') * dt;
+      state.res.gb += gbGain;
+      state.total.gb += gbGain;
+
+      const sparkGain = getPassiveRate('spark') * dt;
+      state.res.spark += sparkGain;
+      state.total.spark += sparkGain;
 
       updateUI();
     }, 100);
