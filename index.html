@@ -14,85 +14,152 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 16px;
+      padding: 24px 16px 48px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #e8f1f8;
+      background: #eef3f7;
       color: #1e293b;
+      line-height: 1.4;
     }
 
-    .card {
+    .container {
       width: 100%;
-      max-width: 420px;
+      max-width: 520px;
       background: #ffffff;
       border: 1px solid #cbd5e1;
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      text-align: center;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      margin: 0 0 12px;
+      margin: 0;
       font-size: 1.25rem;
       font-weight: 700;
       color: #0f172a;
     }
 
-    .counter {
-      font-size: 2.75rem;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #0369a1;
-      margin: 0;
-    }
-
-    .sps {
-      font-size: 0.9rem;
-      color: #64748b;
-      margin: 6px 0 20px;
-    }
-
-    .snowflake-btn {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      border: 2px solid #bae6fd;
-      background: #f0f9ff;
-      font-size: 4.5rem;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 24px;
-      transition: transform 0.06s ease, background 0.12s ease;
-    }
-
-    .snowflake-btn:hover {
-      background: #e0f2fe;
-    }
-
-    .snowflake-btn:active {
-      transform: scale(0.93);
-    }
-
-    .section-title {
+    .subtitle {
       font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: #64748b;
-      text-align: left;
-      margin: 0 0 10px;
+    }
+
+    /* Completion banner */
+    .completion-banner {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .completion-banner.visible {
+      display: block;
+    }
+
+    .completion-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #166534;
+      margin: 0 0 4px;
+    }
+
+    .completion-time {
+      font-size: 0.9rem;
+      color: #15803d;
+      margin: 0 0 12px;
+    }
+
+    .completion-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Phase sections */
+    .phase-section {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+    }
+
+    .phase-section.hidden {
+      display: none;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .phase-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .resource-readout {
+      text-align: right;
+    }
+
+    .resource-count {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .resource-rate {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-left: 6px;
+    }
+
+    /* Action & Upgrade buttons */
+    .action-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #7dd3fc;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 12px;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: #bae6fd;
+    }
+
+    .action-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .upgrades {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 20px;
     }
 
     .upgrade-btn {
@@ -100,41 +167,40 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
       border: 1px solid #cbd5e1;
-      background: #f8fafc;
+      background: #ffffff;
       color: #0f172a;
       cursor: pointer;
       text-align: left;
       font: inherit;
-      transition: background 0.12s ease, border-color 0.12s ease;
     }
 
     .upgrade-btn:hover:not(:disabled) {
-      background: #f0f9ff;
-      border-color: #7dd3fc;
+      border-color: #94a3b8;
+      background: #f1f5f9;
     }
 
     .upgrade-btn:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     .upgrade-name {
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 600;
+      font-size: 0.9rem;
     }
 
     .upgrade-desc {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: #64748b;
       margin-top: 2px;
     }
 
     .upgrade-meta {
       text-align: right;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       white-space: nowrap;
       margin-left: 12px;
     }
@@ -145,67 +211,369 @@
     }
 
     .upgrade-owned {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #64748b;
       margin-top: 2px;
+    }
+
+    /* Milestone & Workshop Checklist buttons */
+    .milestone-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px dashed #64748b;
+      background: #f1f5f9;
+      color: #0f172a;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .milestone-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+      border-style: solid;
+    }
+
+    .milestone-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .milestone-cost {
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 500;
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    .checklist-item {
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 0.85rem;
+      color: #166534;
+      margin-bottom: 6px;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: #f1f5f9;
+    }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.75rem;
+      color: #94a3b8;
     }
 
     .reset-btn {
       background: none;
       border: none;
       color: #94a3b8;
-      font-size: 0.8rem;
+      font: inherit;
+      font-size: 0.75rem;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 2px 4px;
       text-decoration: underline;
     }
 
     .reset-btn:hover {
       color: #ef4444;
     }
+
+    .reset-btn.confirming {
+      color: #dc2626;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>Snowflake Clicker</h1>
+  <main class="container">
+    <header>
+      <h1>Snowflake Clicker</h1>
+      <span class="subtitle" id="elapsed-readout">00:00</span>
+    </header>
 
-    <p class="counter" id="count">0</p>
-    <p class="sps"><span id="sps">0</span> per second</p>
+    <!-- Quiet Completion Banner -->
+    <section class="completion-banner" id="completion-banner">
+      <p class="completion-title">Santa's Workshop is Open!</p>
+      <p class="completion-time">Completed in <span id="completion-time">00:00</span></p>
+      <div class="completion-actions">
+        <button class="btn-small" id="keep-playing-btn">Keep Playing</button>
+        <button class="btn-small" id="banner-reset-btn">Reset Game</button>
+      </div>
+    </section>
 
-    <button class="snowflake-btn" id="snowflake-btn" aria-label="Collect snowflake">❄️</button>
+    <!-- Phase 1: Snowflakes -->
+    <section class="phase-section" id="phase-1">
+      <div class="phase-header">
+        <h2 class="phase-title">1. Snowflakes</h2>
+        <div class="resource-readout">
+          <span class="resource-count" id="res-sf">0</span>
+          <span class="resource-rate" id="rate-sf">+0/s</span>
+        </div>
+      </div>
+      <button class="action-btn" id="btn-gather-sf">Gather Snowflake (+<span id="click-sf">1</span>)</button>
+      <div class="upgrades" id="upgrades-sf"></div>
+      <button class="milestone-btn" id="milestone-ice">
+        <span>Unlock Ice Blocks</span>
+        <span class="milestone-cost">Requires 100 SF</span>
+      </button>
+    </section>
 
-    <h2 class="section-title">Upgrades</h2>
-    <div class="upgrades" id="upgrades"></div>
+    <!-- Phase 2: Ice Blocks -->
+    <section class="phase-section hidden" id="phase-2">
+      <div class="phase-header">
+        <h2 class="phase-title">2. Ice Blocks</h2>
+        <div class="resource-readout">
+          <span class="resource-count" id="res-ice">0</span>
+          <span class="resource-rate" id="rate-ice">+0/s</span>
+        </div>
+      </div>
+      <button class="action-btn" id="btn-pack-ice">Pack Ice Block (10 SF &rarr; +<span id="click-ice">1</span> Ice)</button>
+      <div class="upgrades" id="upgrades-ice"></div>
+      <button class="milestone-btn" id="milestone-shed">
+        <span>Build Work Shed (Unlocks Firewood)</span>
+        <span class="milestone-cost">150 SF, 25 Ice</span>
+      </button>
+    </section>
 
-    <button class="reset-btn" id="reset-btn">Reset progress</button>
+    <!-- Phase 3: Firewood -->
+    <section class="phase-section hidden" id="phase-3">
+      <div class="phase-header">
+        <h2 class="phase-title">3. Firewood</h2>
+        <div class="resource-readout">
+          <span class="resource-count" id="res-wood">0</span>
+          <span class="resource-rate" id="rate-wood">+0/s</span>
+        </div>
+      </div>
+      <button class="action-btn" id="btn-chop-wood">Chop Firewood (+<span id="click-wood">1</span>)</button>
+      <div class="upgrades" id="upgrades-wood"></div>
+      <button class="milestone-btn" id="milestone-hearth">
+        <span>Light Warm Hearth (Unlocks Gingerbread)</span>
+        <span class="milestone-cost">100 Wood, 50 Ice</span>
+      </button>
+    </section>
+
+    <!-- Phase 4: Gingerbread -->
+    <section class="phase-section hidden" id="phase-4">
+      <div class="phase-header">
+        <h2 class="phase-title">4. Gingerbread</h2>
+        <div class="resource-readout">
+          <span class="resource-count" id="res-gb">0</span>
+          <span class="resource-rate" id="rate-gb">+0/s</span>
+        </div>
+      </div>
+      <button class="action-btn" id="btn-bake-gb">Bake Gingerbread (+<span id="click-gb">1</span>)</button>
+      <div class="upgrades" id="upgrades-gb"></div>
+      <button class="milestone-btn" id="milestone-kitchen">
+        <span>Fill the Kitchen (Unlocks Spark)</span>
+        <span class="milestone-cost">100 GB, 100 Wood</span>
+      </button>
+    </section>
+
+    <!-- Phase 5: Spark -->
+    <section class="phase-section hidden" id="phase-5">
+      <div class="phase-header">
+        <h2 class="phase-title">5. Spark (Christmas Spirit)</h2>
+        <div class="resource-readout">
+          <span class="resource-count" id="res-spark">0</span>
+          <span class="resource-rate" id="rate-spark">+0/s</span>
+        </div>
+      </div>
+      <button class="action-btn" id="btn-gather-spark">Gather Spark (+<span id="click-spark">1</span>)</button>
+      <div class="upgrades" id="upgrades-spark"></div>
+    </section>
+
+    <!-- Final Workshop Build Checklist -->
+    <section class="phase-section hidden" id="phase-workshop">
+      <div class="phase-header">
+        <h2 class="phase-title">Santa's Workshop Build</h2>
+        <span class="subtitle" id="workshop-progress">0 / 5</span>
+      </div>
+      <div id="workshop-completed-list"></div>
+      <div id="workshop-current-stage"></div>
+    </section>
+
+    <footer>
+      <span id="speed-indicator">GAME_SPEED: 10x</span>
+      <button class="reset-btn" id="reset-btn">Reset Game</button>
+    </footer>
   </main>
 
   <script>
-    const SAVE_KEY = 'minimal_snowflake_clicker_v1';
+    const GAME_SPEED = 10; // Set to 10 (or higher) for fast testing, 1 for normal launch pacing
+    const SAVE_KEY = 'minimal_santas_workshop_v2';
 
-    const ITEMS = [
-      { id: 'mittens', name: 'Warm Mittens', desc: '+1 per click', baseCost: 15, spc: 1, sps: 0 },
-      { id: 'shovel', name: 'Snow Shovel', desc: '+1 per second', baseCost: 25, spc: 0, sps: 1 },
-      { id: 'elf', name: 'Elf Helper', desc: '+5 per second', baseCost: 120, spc: 0, sps: 5 },
-      { id: 'machine', name: 'Snow Machine', desc: '+20 per second', baseCost: 600, spc: 0, sps: 20 }
+    const UPGRADES = [
+      // Phase 1: Snowflakes
+      {
+        id: 'mittens',
+        group: 'sf',
+        name: 'Warm Mittens',
+        desc: '+1 SF/click',
+        baseCost: { sf: 10 },
+        scale: 1.5
+      },
+      {
+        id: 'shovel',
+        group: 'sf',
+        name: 'Snow Shovel',
+        desc: '+1 SF/sec',
+        baseCost: { sf: 25 },
+        scale: 1.5
+      },
+      // Phase 2: Ice Blocks
+      {
+        id: 'chisel',
+        group: 'ice',
+        name: 'Ice Chisel',
+        desc: '+1 Ice per press',
+        baseCost: { ice: 10 },
+        scale: 1.6
+      },
+      {
+        id: 'autopress',
+        group: 'ice',
+        name: 'Auto-Press',
+        desc: 'Converts 10 SF \u2192 1 Ice/sec',
+        baseCost: { ice: 20 },
+        scale: 1.7
+      },
+      // Phase 3: Firewood
+      {
+        id: 'wedge',
+        group: 'wood',
+        name: 'Splitting Wedge',
+        desc: '+1 Wood/click',
+        baseCost: { wood: 10 },
+        scale: 1.5
+      },
+      {
+        id: 'woodpile',
+        group: 'wood',
+        name: 'Woodpile',
+        desc: '+1 Wood/sec',
+        baseCost: { wood: 25 },
+        scale: 1.5
+      },
+      {
+        id: 'hearthfire',
+        group: 'wood',
+        name: 'Hearth Fire',
+        desc: '+50% passive speed to Snowflakes & Ice',
+        baseCost: { wood: 40, ice: 20 },
+        scale: 1,
+        max: 1
+      },
+      // Phase 4: Gingerbread
+      {
+        id: 'rollingpin',
+        group: 'gb',
+        name: 'Rolling Pin',
+        desc: '+1 GB/click',
+        baseCost: { gb: 10 },
+        scale: 1.5
+      },
+      {
+        id: 'brickoven',
+        group: 'gb',
+        name: 'Brick Oven',
+        desc: '+1 GB/sec',
+        baseCost: { gb: 25 },
+        scale: 1.5
+      },
+      {
+        id: 'cocoa',
+        group: 'gb',
+        name: 'Cocoa & Cookies',
+        desc: '2x ALL resource production',
+        baseCost: { gb: 50 },
+        scale: 1,
+        max: 1
+      },
+      // Phase 5: Spark
+      {
+        id: 'lanterns',
+        group: 'spark',
+        name: 'Lanterns',
+        desc: '+1 Spark/click',
+        baseCost: { spark: 10 },
+        scale: 1.5
+      },
+      {
+        id: 'wreath',
+        group: 'spark',
+        name: 'Starlight Wreath',
+        desc: '+1 Spark/sec',
+        baseCost: { spark: 25 },
+        scale: 1.5
+      }
     ];
+
+    const WORKSHOP_STAGES = [
+      { name: 'Clear the Lot', cost: { sf: 200, ice: 50 } },
+      { name: 'Raise the Walls', cost: { ice: 100, wood: 150 } },
+      { name: 'Build Chimney & Oven', cost: { wood: 150, gb: 100 } },
+      { name: 'Decorate the Workshop', cost: { gb: 100, spark: 80 } },
+      { name: "Light Santa's Workshop", cost: { sf: 500, ice: 200, wood: 200, gb: 150, spark: 150 } }
+    ];
+
+    const RES_LABELS = {
+      sf: 'SF',
+      ice: 'Ice',
+      wood: 'Wood',
+      gb: 'GB',
+      spark: 'Spark'
+    };
 
     function defaultState() {
       return {
-        snowflakes: 0,
-        owned: { mittens: 0, shovel: 0, elf: 0, machine: 0 }
+        res: { sf: 0, ice: 0, wood: 0, gb: 0, spark: 0 },
+        owned: {},
+        unlockedPhase: 1, // 1..5
+        workshopStage: 0, // 0..5 (5 = complete)
+        bannerDismissed: false,
+        elapsedSec: 0,
+        completedTimeSec: null
       };
     }
 
     let state = defaultState();
+    let resetConfirmTimer = null;
 
     function load() {
       try {
         const raw = localStorage.getItem(SAVE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (typeof parsed.snowflakes === 'number' && parsed.owned) {
+        if (parsed && parsed.res) {
           state = Object.assign(defaultState(), parsed);
+          state.res = Object.assign(defaultState().res, parsed.res);
+          state.owned = Object.assign({}, parsed.owned || {});
         }
       } catch (_) {}
     }
@@ -216,89 +584,364 @@
       } catch (_) {}
     }
 
-    function getCost(item) {
-      return Math.floor(item.baseCost * Math.pow(1.15, state.owned[item.id] || 0));
+    function formatTime(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
-    function getSPC() {
-      return 1 + ITEMS.reduce((sum, i) => sum + (state.owned[i.id] || 0) * i.spc, 0);
+    function formatNum(n) {
+      if (n >= 1000) return Math.floor(n).toLocaleString();
+      return Math.floor(n).toString();
     }
 
-    function getSPS() {
-      return ITEMS.reduce((sum, i) => sum + (state.owned[i.id] || 0) * i.sps, 0);
+    function formatCost(costObj) {
+      return Object.entries(costObj)
+        .map(([k, v]) => `${v.toLocaleString()} ${RES_LABELS[k]}`)
+        .join(', ');
     }
 
-    function renderUpgrades() {
-      const container = document.getElementById('upgrades');
-      container.innerHTML = '';
+    function canAfford(costObj) {
+      return Object.entries(costObj).every(([k, v]) => (state.res[k] || 0) >= v);
+    }
 
-      ITEMS.forEach(item => {
+    function spend(costObj) {
+      Object.entries(costObj).forEach(([k, v]) => {
+        state.res[k] = Math.max(0, (state.res[k] || 0) - v);
+      });
+    }
+
+    function getUpgradeCost(u) {
+      const count = state.owned[u.id] || 0;
+      const cost = {};
+      Object.entries(u.baseCost).forEach(([k, v]) => {
+        cost[k] = Math.floor(v * Math.pow(u.scale, count));
+      });
+      return cost;
+    }
+
+    function getGlobalMult() {
+      return (state.owned.cocoa ? 2 : 1) * GAME_SPEED;
+    }
+
+    function getHearthMult() {
+      return state.owned.hearthfire ? 1.5 : 1;
+    }
+
+    function getClickYield(resKey) {
+      const baseMap = {
+        sf: 1 + (state.owned.mittens || 0),
+        ice: 1 + (state.owned.chisel || 0),
+        wood: 1 + (state.owned.wedge || 0),
+        gb: 1 + (state.owned.rollingpin || 0),
+        spark: 1 + (state.owned.lanterns || 0)
+      };
+      return baseMap[resKey] * getGlobalMult();
+    }
+
+    function getPassiveRate(resKey) {
+      const g = getGlobalMult();
+      const h = getHearthMult();
+      switch (resKey) {
+        case 'sf':
+          return (state.owned.shovel || 0) * h * g;
+        case 'ice':
+          return (state.owned.autopress || 0) * h * g;
+        case 'wood':
+          return (state.owned.woodpile || 0) * g;
+        case 'gb':
+          return (state.owned.brickoven || 0) * g;
+        case 'spark':
+          return (state.owned.wreath || 0) * g;
+        default:
+          return 0;
+      }
+    }
+
+    function buildUpgradeButtons() {
+      const groups = ['sf', 'ice', 'wood', 'gb', 'spark'];
+      groups.forEach(g => {
+        const container = document.getElementById(`upgrades-${g}`);
+        container.innerHTML = '';
+        UPGRADES.filter(u => u.group === g).forEach(u => {
+          const btn = document.createElement('button');
+          btn.className = 'upgrade-btn';
+          btn.id = `upg-${u.id}`;
+          btn.innerHTML = `
+            <div>
+              <div class="upgrade-name">${u.name}</div>
+              <div class="upgrade-desc">${u.desc}</div>
+            </div>
+            <div class="upgrade-meta">
+              <div class="upgrade-cost"></div>
+              <div class="upgrade-owned"></div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            const count = state.owned[u.id] || 0;
+            if (u.max && count >= u.max) return;
+            const cost = getUpgradeCost(u);
+            if (!canAfford(cost)) return;
+            spend(cost);
+            state.owned[u.id] = count + 1;
+            save();
+            updateUI();
+          });
+          container.appendChild(btn);
+        });
+      });
+    }
+
+    function renderWorkshop() {
+      const completedEl = document.getElementById('workshop-completed-list');
+      const currentEl = document.getElementById('workshop-current-stage');
+      document.getElementById('workshop-progress').textContent = `${state.workshopStage} / ${WORKSHOP_STAGES.length}`;
+
+      completedEl.innerHTML = '';
+      for (let i = 0; i < state.workshopStage; i++) {
+        const div = document.createElement('div');
+        div.className = 'checklist-item';
+        div.textContent = `\u2713 ${WORKSHOP_STAGES[i].name}`;
+        completedEl.appendChild(div);
+      }
+
+      currentEl.innerHTML = '';
+      if (state.workshopStage < WORKSHOP_STAGES.length) {
+        const stage = WORKSHOP_STAGES[state.workshopStage];
         const btn = document.createElement('button');
-        btn.className = 'upgrade-btn';
-        btn.id = `item-${item.id}`;
+        btn.className = 'milestone-btn';
+        btn.id = 'btn-workshop-stage';
+        btn.disabled = !canAfford(stage.cost);
         btn.innerHTML = `
-          <div>
-            <div class="upgrade-name">${item.name}</div>
-            <div class="upgrade-desc">${item.desc}</div>
-          </div>
-          <div class="upgrade-meta">
-            <div class="upgrade-cost">Cost: <span class="cost-val">0</span></div>
-            <div class="upgrade-owned">Owned: <span class="owned-val">0</span></div>
-          </div>
+          <span>${state.workshopStage + 1}. ${stage.name}</span>
+          <span class="milestone-cost">${formatCost(stage.cost)}</span>
         `;
         btn.addEventListener('click', () => {
-          const cost = getCost(item);
-          if (state.snowflakes < cost) return;
-          state.snowflakes -= cost;
-          state.owned[item.id] = (state.owned[item.id] || 0) + 1;
+          if (!canAfford(stage.cost)) return;
+          spend(stage.cost);
+          state.workshopStage += 1;
+          if (state.workshopStage >= WORKSHOP_STAGES.length && state.completedTimeSec === null) {
+            state.completedTimeSec = state.elapsedSec;
+            state.bannerDismissed = false;
+          }
           save();
+          renderWorkshop();
           updateUI();
         });
-        container.appendChild(btn);
-      });
+        currentEl.appendChild(btn);
+      }
     }
 
     function updateUI() {
-      document.getElementById('count').textContent = Math.floor(state.snowflakes).toLocaleString();
-      document.getElementById('sps').textContent = getSPS().toLocaleString();
+      // Speed indicator & elapsed timer
+      document.getElementById('speed-indicator').textContent = `GAME_SPEED: ${GAME_SPEED}x`;
+      document.getElementById('elapsed-readout').textContent = formatTime(state.elapsedSec);
 
-      ITEMS.forEach(item => {
-        const btn = document.getElementById(`item-${item.id}`);
-        if (!btn) return;
-        const cost = getCost(item);
-        btn.disabled = state.snowflakes < cost;
-        btn.querySelector('.cost-val').textContent = cost.toLocaleString();
-        btn.querySelector('.owned-val').textContent = state.owned[item.id] || 0;
+      // Completion banner
+      const banner = document.getElementById('completion-banner');
+      const showBanner = state.workshopStage >= WORKSHOP_STAGES.length && !state.bannerDismissed;
+      banner.classList.toggle('visible', showBanner);
+      if (state.completedTimeSec !== null) {
+        document.getElementById('completion-time').textContent = formatTime(state.completedTimeSec);
+      }
+
+      // Phase visibility
+      document.getElementById('phase-2').classList.toggle('hidden', state.unlockedPhase < 2);
+      document.getElementById('phase-3').classList.toggle('hidden', state.unlockedPhase < 3);
+      document.getElementById('phase-4').classList.toggle('hidden', state.unlockedPhase < 4);
+      document.getElementById('phase-5').classList.toggle('hidden', state.unlockedPhase < 5);
+      document.getElementById('phase-workshop').classList.toggle('hidden', state.unlockedPhase < 5);
+
+      // Milestone buttons visibility & state
+      const mIce = document.getElementById('milestone-ice');
+      mIce.style.display = state.unlockedPhase < 2 ? 'flex' : 'none';
+      mIce.disabled = state.res.sf < 100;
+
+      const mShed = document.getElementById('milestone-shed');
+      mShed.style.display = state.unlockedPhase === 2 ? 'flex' : 'none';
+      mShed.disabled = !canAfford({ sf: 150, ice: 25 });
+
+      const mHearth = document.getElementById('milestone-hearth');
+      mHearth.style.display = state.unlockedPhase === 3 ? 'flex' : 'none';
+      mHearth.disabled = !canAfford({ wood: 100, ice: 50 });
+
+      const mKitchen = document.getElementById('milestone-kitchen');
+      mKitchen.style.display = state.unlockedPhase === 4 ? 'flex' : 'none';
+      mKitchen.disabled = !canAfford({ gb: 100, wood: 100 });
+
+      // Resources, rates, click readouts
+      ['sf', 'ice', 'wood', 'gb', 'spark'].forEach(k => {
+        document.getElementById(`res-${k}`).textContent = formatNum(state.res[k]);
+        document.getElementById(`rate-${k}`).textContent = `+${getPassiveRate(k).toLocaleString()}/s`;
+        document.getElementById(`click-${k}`).textContent = getClickYield(k).toLocaleString();
       });
+
+      // Pack Ice button requires 10 SF
+      document.getElementById('btn-pack-ice').disabled = state.res.sf < 10;
+
+      // Upgrades
+      UPGRADES.forEach(u => {
+        const btn = document.getElementById(`upg-${u.id}`);
+        if (!btn) return;
+        const count = state.owned[u.id] || 0;
+        const isMax = Boolean(u.max && count >= u.max);
+        const cost = getUpgradeCost(u);
+        btn.disabled = isMax || !canAfford(cost);
+        btn.querySelector('.upgrade-cost').textContent = isMax ? 'Purchased' : formatCost(cost);
+        btn.querySelector('.upgrade-owned').textContent = u.max ? '' : `Owned: ${count}`;
+      });
+
+      // Current workshop stage button affordability
+      const stageBtn = document.getElementById('btn-workshop-stage');
+      if (stageBtn && state.workshopStage < WORKSHOP_STAGES.length) {
+        stageBtn.disabled = !canAfford(WORKSHOP_STAGES[state.workshopStage].cost);
+      }
     }
+
+    function resetGame() {
+      localStorage.removeItem(SAVE_KEY);
+      state = defaultState();
+      save();
+      renderWorkshop();
+      updateUI();
+    }
+
+    // Wire action buttons
+    document.getElementById('btn-gather-sf').addEventListener('click', () => {
+      state.res.sf += getClickYield('sf');
+      save();
+      updateUI();
+    });
+
+    document.getElementById('btn-pack-ice').addEventListener('click', () => {
+      if (state.res.sf < 10) return;
+      state.res.sf -= 10;
+      state.res.ice += getClickYield('ice');
+      save();
+      updateUI();
+    });
+
+    document.getElementById('btn-chop-wood').addEventListener('click', () => {
+      state.res.wood += getClickYield('wood');
+      save();
+      updateUI();
+    });
+
+    document.getElementById('btn-bake-gb').addEventListener('click', () => {
+      state.res.gb += getClickYield('gb');
+      save();
+      updateUI();
+    });
+
+    document.getElementById('btn-gather-spark').addEventListener('click', () => {
+      state.res.spark += getClickYield('spark');
+      save();
+      updateUI();
+    });
+
+    // Wire milestone buttons
+    document.getElementById('milestone-ice').addEventListener('click', () => {
+      if (state.res.sf < 100 || state.unlockedPhase >= 2) return;
+      state.unlockedPhase = 2;
+      save();
+      updateUI();
+    });
+
+    document.getElementById('milestone-shed').addEventListener('click', () => {
+      const cost = { sf: 150, ice: 25 };
+      if (!canAfford(cost) || state.unlockedPhase >= 3) return;
+      spend(cost);
+      state.unlockedPhase = 3;
+      save();
+      updateUI();
+    });
+
+    document.getElementById('milestone-hearth').addEventListener('click', () => {
+      const cost = { wood: 100, ice: 50 };
+      if (!canAfford(cost) || state.unlockedPhase >= 4) return;
+      spend(cost);
+      state.unlockedPhase = 4;
+      save();
+      updateUI();
+    });
+
+    document.getElementById('milestone-kitchen').addEventListener('click', () => {
+      const cost = { gb: 100, wood: 100 };
+      if (!canAfford(cost) || state.unlockedPhase >= 5) return;
+      spend(cost);
+      state.unlockedPhase = 5;
+      save();
+      renderWorkshop();
+      updateUI();
+    });
+
+    // Completion banner controls
+    document.getElementById('keep-playing-btn').addEventListener('click', () => {
+      state.bannerDismissed = true;
+      save();
+      updateUI();
+    });
+
+    document.getElementById('banner-reset-btn').addEventListener('click', resetGame);
+
+    // Inline two-click confirmation for reset (no confirm() popup)
+    const resetBtn = document.getElementById('reset-btn');
+    resetBtn.addEventListener('click', () => {
+      if (!resetBtn.classList.contains('confirming')) {
+        resetBtn.classList.add('confirming');
+        resetBtn.textContent = 'Click again to reset';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          resetBtn.classList.remove('confirming');
+          resetBtn.textContent = 'Reset Game';
+        }, 3000);
+        return;
+      }
+      clearTimeout(resetConfirmTimer);
+      resetBtn.classList.remove('confirming');
+      resetBtn.textContent = 'Reset Game';
+      resetGame();
+    });
 
     // Initialize
     load();
-    renderUpgrades();
+    buildUpgradeButtons();
+    renderWorkshop();
     updateUI();
 
-    document.getElementById('snowflake-btn').addEventListener('click', () => {
-      state.snowflakes += getSPC();
-      updateUI();
-    });
-
-    document.getElementById('reset-btn').addEventListener('click', () => {
-      localStorage.removeItem(SAVE_KEY);
-      state = defaultState();
-      updateUI();
-    });
-
-    // Passive income loop (10 times/sec for smooth counting)
-    let last = performance.now();
+    // Main loop (10 ticks/sec)
+    let lastTick = performance.now();
     setInterval(() => {
       const now = performance.now();
-      const dt = (now - last) / 1000;
-      last = now;
-      const sps = getSPS();
-      if (sps > 0) {
-        state.snowflakes += sps * dt;
-        updateUI();
+      const dt = (now - lastTick) / 1000;
+      lastTick = now;
+
+      if (state.workshopStage < WORKSHOP_STAGES.length) {
+        state.elapsedSec += dt;
       }
+
+      // Passive Snowflakes
+      state.res.sf += getPassiveRate('sf') * dt;
+
+      // Auto-Press converts 10 SF -> 1 Ice when SF is available
+      const iceRate = getPassiveRate('ice');
+      if (iceRate > 0) {
+        const desiredIce = iceRate * dt;
+        const maxAffordableIce = state.res.sf / 10;
+        const actualIce = Math.min(desiredIce, maxAffordableIce);
+        if (actualIce > 0) {
+          state.res.sf -= actualIce * 10;
+          state.res.ice += actualIce;
+        }
+      }
+
+      // Passive Wood, Gingerbread, Spark
+      state.res.wood += getPassiveRate('wood') * dt;
+      state.res.gb += getPassiveRate('gb') * dt;
+      state.res.spark += getPassiveRate('spark') * dt;
+
+      updateUI();
     }, 100);
 
     // Auto-save every 3 seconds
